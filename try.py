@@ -22,8 +22,8 @@ class VehicleRentalApp(ctk.CTk):
 
         self.title("Vehicle Rental Management System")
         self.geometry("1280x740")
-        self.minsize(1050, 620)
-        self.configure(fg_color=PALETTE["bg_app"])
+        self.minsize(1500, 800)
+        self.configure(bg=PALETTE["bg_app"])
 
         self.selected_item_id = None
         self.active_nav_key = "Vehicles"

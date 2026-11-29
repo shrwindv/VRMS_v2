@@ -9,6 +9,13 @@ class Query(Database):
     def __init__(self):
         super().__init__()
 
+    def get_user_by_id(self, user_id):
+        self.cursor.execute("""
+            SELECT * FROM users WHERE user_id = ?
+        """, (user_id,))
+        user = self.cursor.fetchone()
+        return user
+
     def count_users(self):
         self.cursor.execute("""
             SELECT COUNT(*) FROM users WHERE role != "admin"

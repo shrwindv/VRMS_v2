@@ -2,7 +2,6 @@ import tkinter as tk
 from tkinter import ttk
 import customtkinter as ctk
 
-
 # App Palletes
 PALETTE = {
     "bg_app": ("#eaf3f6", "#0f172a"),
@@ -127,21 +126,21 @@ class Navigation:
     @staticmethod
 
     def navbar(parent, title_text, name):
-        header = tk.Frame(parent, bg=PALETTE["bg_app"][0], height=70)
+        header = tk.Frame(parent, bg=PALETTE["teal_dark"][1], height=70)
         header.pack(fill="x")
 
         tk.Label(
             header,
             text=title_text,
             font=("Verdana", 20, "bold"),
-            bg="#0097B2",
-            fg="white"
+            bg=PALETTE["teal_dark"][1],
+            # fg="white"
         ).pack(side="left", padx=40, pady=10)
 
         tk.Label(
             header,
             text=f"Welcome {name} (Admin)",
-            bg="#0097B2",
-            fg="white",
-            font=("Verdana", 12, "bold")
+            bg=PALETTE["teal_dark"][1],
+            # fg="white",
+            # font=("Verdana", 12, "bold")
         ).pack(side="right", padx=40)
