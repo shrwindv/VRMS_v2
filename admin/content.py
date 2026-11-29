@@ -1,21 +1,22 @@
 import tkinter as tk
-from .nav import Navigation
+from .nav import PALETTE, Navigation
 from tkinter import messagebox as mbox
+from .query import Query as qry
 
-class MainContent:
+class MainContent(Navigation):
 
-    def __init__(self, username):
-        self.window = tk.Tk()
+    def __init__(self, user_id):
+        self.window = tk.Tk()  
         self.window.title("Vehicle Rental Management System")
-        self.window.after(10, lambda: self.window.state("zoomed"))
-        self.window.resizable(False, False)
+        self.window.minsize(1500, 800)
         self.window.configure(bg="white")
+        # self.window.set_appearance_mode("system")
 
         # Navbar
         self.navbar_frame = tk.Frame(
             self.window,
-            bg="#0097B2",
-            height=70
+            bg=PALETTE["teal_dark"][0],
+            height=64
         )
         self.navbar_frame.pack(fill="x")
         self.navbar_frame.pack_propagate(False)
@@ -23,18 +24,18 @@ class MainContent:
         self.title_label = tk.Label(
             self.navbar_frame,
             text="Vehicle Rental Management System",
-            bg="#0097B2",
+            bg=PALETTE["teal_dark"][0],
             fg="white",
-            font=("Verdana", 20, "bold")
+            font=("Segoe UI", 20, "bold")
         )
         self.title_label.pack(side="left", padx=40)
 
         tk.Label(
             self.navbar_frame,
-            text=f"Welcome {username} (Admin)",
-            bg="#0097B2",
+            text=f"Welcome {qry().get_user_by_id(user_id)[1]} (Admin)",
+            bg=PALETTE["teal_dark"][0],
             fg="white",
-            font=("Verdana", 12, "bold")
+            font=("Segoe UI", 12, "bold")
         ).pack(side="right", padx=40)
 
         # Application body
@@ -55,7 +56,7 @@ class MainContent:
 
         # --------------------------------------------------------------------------------------------------------
         # change me back to dashboard
-        self.navigation.show_page("vehicles")
+        self.navigation.show_page("dashboard")
 
     # Update navbar title
     def update_title(self, page_name):
