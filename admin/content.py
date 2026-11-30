@@ -6,10 +6,7 @@ from .query import Query as qry
 
 class MainContent:
 
-    def __init__(self, login, user_id):
-        # terminate login window
-        login.destroy()
-        
+    def __init__(self, user_id):
         self.window = ctk.CTk()
         self.window.title("Vehicle Rental Management System")
         self.window.minsize(1300, 750)
