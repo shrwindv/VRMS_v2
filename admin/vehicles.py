@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+import customtkinter as ctk
 from .query import Query
 
 class Vehicles:
@@ -10,23 +11,11 @@ class Vehicles:
     def create_widgets(self):
         style = ttk.Style()
         qry = Query()
-
-        page_frame = tk.Frame(
-            self.parent,
-            bg = "#FFFFFF",
-            height = 730,
-            padx = 30,
-            pady = 30
-        )
-        page_frame.pack(fill="x")
-        page_frame.pack_propagate(False)
-
-
 # ___________________________________________________________________________________________________
 # left & right Frames
 
         left = tk.LabelFrame(
-            page_frame,
+            self.parent,
             text = "Vehicle Detail",
             fg = "#373D3F",
             bg = "#FFFFFF",
@@ -40,7 +29,7 @@ class Vehicles:
         left.pack(side="left", padx=(0,15))
 
         right = tk.Frame(
-            page_frame,
+            self.parent,
             height = 50,
             width = 800,
         )

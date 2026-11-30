@@ -22,8 +22,8 @@ class Authentication(ctk.CTk):
         super().__init__()
         self._id = None
         self.auth = Auth_Page()
-        self.error = None
-        self.window = None
+        self.error = False
+        self.loginWindow = None
         ctk.set_appearance_mode("light")
 
     @staticmethod
@@ -38,7 +38,7 @@ class Authentication(ctk.CTk):
         window.configure(fg_color=PALETTE["bg_app"])
         window.resizable(False, False)
 
-        self.window = window
+        self.loginWindow = window
 
         header = ctk.CTkFrame(
             window,
@@ -65,14 +65,13 @@ class Authentication(ctk.CTk):
             bg = "#eaf3f6"
         ).pack(pady = (40, 25 if self.error == False else 0))
 
-        self.error = Label(window,
+        Label(window,
             text="Incorrect username or password",
             font=("Segoe UI", 10, ""),
             justify="center",
-            fg="#eaf3f6",
+            fg="#FF0000",
             bg="#eaf3f6"
-        )
-        self.error.pack(pady=(5, 20))
+        ).pack(pady=(5, 20)) if self.error == True else Label()
 
         Label(window,
             text="Username:",
@@ -95,7 +94,7 @@ class Authentication(ctk.CTk):
         self.pass_entry = ctk.CTkEntry(window, width=530, show="•")
         self.pass_entry.pack(padx=24, pady=(5, 8))
 
-        btn_row = Frame(window)
+        btn_row = Frame(window) 
         btn_row.pack(fill="x", padx=24, pady=24)
         self.login_btn = ctk.CTkButton(
             window,
@@ -138,12 +137,9 @@ class Authentication(ctk.CTk):
         self._id = id
 
         if id != 0:
-            self.window.destroy()
             from admin.content import MainContent
-            app = MainContent(self._id)
-            app.run()
+            MainContent(self.loginWindow, self._id)
         else:
-            self.error.configure(fg="#FF0000")
             self.login_btn.configure(state="normal", text="Sign in")
             self.user_entry.delete(0, "end")
             self.pass_entry.delete(0, "end")

@@ -150,7 +150,7 @@ class VehicleRentalApp(ctk.CTk):
         nav_items = [
             ("Dashboard", "⊞"),
             ("Vehicles", "🚗"),
-            ("Users", "👥"),
+                ("Users", "👥"),
         ]
         for label, icon in nav_items:
             self._add_nav_button(sidebar, label, f"{icon}   {label}")

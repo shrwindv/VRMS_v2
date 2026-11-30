@@ -15,101 +15,93 @@ PALETTE = {
 }
 
 class Navigation:
-
-    def __init__(self, parent, main_content, update_title):
+    def __init__(self, navbar, sidebar, content, username):
         self.buttons = []
-        self.parent = parent
-        self.main_content = main_content
-        self.update_title = update_title
+        self.navbar_frame = navbar
+        self.sidebar = sidebar
+        self.main_content = content
+        self.username = username
+
         self.current_page = None
+        self.title_label = None
 
-        self.sidebar_frame = tk.Frame(
-            parent,
-            bg=PALETTE["sidebar"][0],
-            width=270
-        )
-        self.sidebar_frame.pack_propagate(False)
-        self.sidebar_frame.pack(side="left", fill="y")
-
+        self.title = self.update_title("dashboard")
+        self.navbar()
         self.create_sidebar()
+
+
+    def navbar(self):
+        self.title_label = ctk.CTkLabel(
+            master=self.navbar_frame,
+            text=self.title,
+            font=("Segoe UI", 22, "bold"),
+            bg_color=PALETTE["teal_dark"],
+        )
+        self.title_label.pack(side="left", padx=40, pady=10)
+
+        ctk.CTkLabel(
+            master=self.navbar_frame,
+            text=f"Welcome {self.username} (Admin)",
+            font=("Segoe UI", 14, "bold"),
+            bg_color=PALETTE["teal_dark"],
+        ).pack(side="right", padx=40)
 
     def create_sidebar(self):
         buttons = [
-            ("Dashboard", "dashboard"),
-            ("Vehicles", "vehicles"),
-            ("Users", "users"),
-        ]
-        buttons1 = [
-            ("Rent & Return", "rental"),
-            ("History", "history")
+            ("⊞  Dashboard", "dashboard"),
+            ("🚗 Vehicles", "vehicles"),
+            ("👥 Users", "users"),
+            ("📋 Rent & Return", "rental"),
+            ("🕒 History", "history")
         ]
 
-        space = tk.Frame(self.sidebar_frame)
-        space.pack(pady=50)
+        ctk.CTkFrame(master=self.sidebar, fg_color=PALETTE["sidebar"], height=70).pack()
 
         for text, page in buttons:
-            button = tk.Button(
-                self.sidebar_frame,
+            button = ctk.CTkButton(
+                master=self.sidebar,
                 text=text,
-                bd = 0,
-                bg= PALETTE["sidebar"][0],
-                fg=PALETTE["text_dark"][0],
-                font=("Segoe UI", 10, "bold"),
-                relief="flat",
-                activebackground= "#95CCDD",
-                activeforeground="#373D3F",
-                command=lambda p=page: self.show_page(p)
+                font=("Segoe UI", 12),
+                corner_radius=50,
+                fg_color=PALETTE["sidebar"],
+                text_color=PALETTE["text_dark"],
+                command=lambda p=page: self.show_page(p),
+                anchor="w",
             )
-            button.pack(pady=7)
+            button.pack(pady=15)
             self.buttons.append((button, page))
 
-        hr = tk.Frame(self.sidebar_frame, height=2, bg="#000000", width=150)
-        hr.pack(pady=30)
+        
+        # Logout button at bottom
+        ctk.CTkButton(
+            master=self.sidebar,
+            text="Logout",
+            font=("Segoe UI", 11, "bold"),
+            fg_color=PALETTE["card"],
+            hover_color=PALETTE["bg_app"],
+            text_color=PALETTE["teal_dark"],
+            border_color=PALETTE["teal_dark"],
+            border_width=1.5,
+            corner_radius=8,
+            height=34,
+            width=120,
+            # command=self.destroy,
+        ).pack(side="bottom", pady=28)
 
-        for text, page in buttons1:
-            button = tk.Button(
-                self.sidebar_frame,
-                text=text,
-                bd = 0,
-                bg="#95CCDD",
-                fg="#373D3F",
-                font=("Verdana", 10, "bold"),
-                relief="flat",
-                activebackground= "#95CCDD",
-                activeforeground="#373D3F",
-                command=lambda p=page: self.show_page(p)
-            )
-            button.pack(pady=7)
-            self.buttons.append((button, page))
-
-        log_frame = tk.Frame(self.sidebar_frame, bd=2, bg="#0097B2")
-        log_frame.pack(pady=(150,0))
-        tk.Button(
-            log_frame,
-            text = "Logout",
-            bd = 0,
-            bg = "#95CCDD",
-            fg =  "#373D3F",
-            font=("Verdana", 9, "bold"),
-            relief = "flat",
-            activebackground= "#0097B2",
-            activeforeground="#373D3F",
-            width=15
-        ).pack()
 
     def show_page(self, page_name):
         self.current_page = page_name
 
         # Update navbar title
-        self.update_title(page_name)
+        self.title = self.update_title(page_name)
 
         # Update sidebar buttons
         for button, page in self.buttons:
-            button.config(
-                bg="#809BA3" if page == page_name else "#95CCDD",
-                width=10 + (15 - len(page)) if page == page_name else 10,
-                pady=5
+            is_active = page == page_name
+            button.configure(
+                fg_color=PALETTE["teal_dark"] if is_active else PALETTE["sidebar"],
             )
+            button.pack_configure(pady=15)
 
         # Clear previous content
         for widget in self.main_content.winfo_children():
@@ -123,24 +115,28 @@ class Navigation:
         elif page_name == "vehicles":
             from .vehicles import Vehicles
             Vehicles(self.main_content)
-    @staticmethod
+        if page_name == "users":
+            from .users import Users
+            Users(self.main_content)
 
-    def navbar(parent, title_text, name):
-        header = tk.Frame(parent, bg=PALETTE["teal_dark"][1], height=70)
-        header.pack(fill="x")
+        elif page_name == "rental":
+            from .rental import Rental
+            Rental(self.main_content)
+        elif page_name == "history":
+            from .history import History
+            History(self.main_content)
 
-        tk.Label(
-            header,
-            text=title_text,
-            font=("Verdana", 20, "bold"),
-            bg=PALETTE["teal_dark"][1],
-            # fg="white"
-        ).pack(side="left", padx=40, pady=10)
-
-        tk.Label(
-            header,
-            text=f"Welcome {name} (Admin)",
-            bg=PALETTE["teal_dark"][1],
-            # fg="white",
-            # font=("Verdana", 12, "bold")
-        ).pack(side="right", padx=40)
+        
+    def update_title(self, page_name):
+        titles = {
+            "dashboard": "Vehicle Rental Management System",
+            "vehicles": "Manage Vehicles",
+            "users": "Manage Users",
+            "rental": "Rent and Return Vehicle",
+            "history": "Rent History",
+        }
+        new_title = titles.get(page_name.lower(), "Vehicle Rental Management System")
+        self.title = new_title
+        if self.title_label is not None:
+            self.title_label.configure(text=new_title)
+        return new_title
