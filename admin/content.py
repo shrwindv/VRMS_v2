@@ -38,12 +38,12 @@ class MainContent:
         self.sidebar_frame.pack(fill="y", side="left")
         self.sidebar_frame.pack_propagate(False)
 
-        self.main_content = ctk.CTkFrame(
+        self.main_content = ctk.CTkScrollableFrame(
             master=self.body,
             fg_color=PALETTE["bg_app"],
             corner_radius=0,
         )
-        self.main_content.pack(fill="both", side="right", expand=True, padx=50, pady=30)
+        self.main_content.pack(fill="both", side="right", expand=True, ipadx=50, ipady=30)
         self.main_content.pack_propagate(False)
 
 

@@ -22,6 +22,9 @@ class Dashboard:
         self.parent = parent
         ctk.CTkLabel(master=self.parent, text="haha").pack()
 
+        ctk.CTkScrollableFrame(master=parent,
+                               height=900).pack()
+
         # style = ttk.Style()
         # qry = Query()
         # page_title = tk.Label(

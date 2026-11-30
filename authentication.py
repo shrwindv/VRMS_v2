@@ -30,7 +30,7 @@ class Authentication(ctk.CTk):
         self.resizable(False, False)
 
         self.error = False
-        self.switch_page("register")
+        self.switch_page("login")
 
     @staticmethod
     def change_color(e, color):
@@ -123,9 +123,9 @@ class Authentication(ctk.CTk):
     def register(self):
         header = ctk.CTkFrame(
             master=self,
-            height=50,
+            height=44,
             corner_radius=0,
-            fg_color=PALETTE["teal_dark"]
+            fg_color=PALETTE["teal_dark"],
         )
         header.pack(side="top", fill="x")
         header.pack_propagate(False)
@@ -133,166 +133,121 @@ class Authentication(ctk.CTk):
         ctk.CTkLabel(
             master=header,
             text="Vehicle Rental Management System",
-            font=("Segoe UI", 20, "bold"),
+            font=("Segoe UI", 18, "bold"),
             text_color=PALETTE["text_dark"],
-            justify = "center"
-        ).pack(padx=24, pady=12)
+        ).pack(pady=8)
 
-        row1 = ctk.CTkFrame(
+        body = ctk.CTkFrame(
             master=self,
             corner_radius=0,
             fg_color=PALETTE["bg_app"],
-            height=10
         )
-        row1.pack(fill="x", expand=True)
-        row1.pack_propagate(False)
+        body.pack(fill="both", expand=True, padx=24, pady=(10, 8))
+
+        # Row 1: Last / First / Middle Name
+        for col, (label_txt, attr, w) in enumerate([
+            ("Last Name:", "lname", 204),
+            ("First Name:", "fname", 204),
+            ("Middle Name:", "mname", 204),
+        ]):
+            pad_r = 16 if col < 2 else 0
+            ctk.CTkLabel(
+                body, text=label_txt, font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
+            ).grid(row=0, column=col, padx=(0, pad_r), pady=(0, 2), sticky="w")
+
+            entry = ctk.CTkEntry(body, width=w, height=26, corner_radius=6)
+            entry.grid(row=1, column=col, padx=(0, pad_r), pady=(0, 8), sticky="w")
+            setattr(self, attr, entry)
+
+        # Row 2: Username / Email / Contact Number
+        for col, (label_txt, attr, w) in enumerate([
+            ("Username:", "username", 204),
+            ("Email:", "email", 204),
+            ("Contact Number:", "con", 204),
+        ]):
+            pad_r = 16 if col < 2 else 0
+            ctk.CTkLabel(
+                body, text=label_txt, font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
+            ).grid(row=2, column=col, padx=(0, pad_r), pady=(0, 2), sticky="w")
+
+            entry = ctk.CTkEntry(body, width=w, height=26, corner_radius=6)
+            entry.grid(row=3, column=col, padx=(0, pad_r), pady=(0, 8), sticky="w")
+            setattr(self, attr, entry)
+
+        # Row 3: Address (cols 0-1 = 424px) + Role (col 2 = 204px)
+        ctk.CTkLabel(
+            body, text="Address:", font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
+        ).grid(row=4, column=0, columnspan=2, padx=(0, 16), pady=(0, 2), sticky="w")
+
+        self.add = ctk.CTkEntry(body, width=424, height=26, corner_radius=6)
+        self.add.grid(row=5, column=0, columnspan=2, padx=(0, 16), pady=(0, 8), sticky="w")
 
         ctk.CTkLabel(
-            master=row1,
-            text="Last Name:",
-            fg_color=PALETTE["bg_app"],
-            font=("Segoe UI", 11, "bold"),
-        ).grid(row=1, column=1, padx=30)
-
-        self.lname = ctk.CTkEntry(row1, width=175)
-        self.lname.grid(row=2, column=1, padx=30, pady=(0, 13))
-
-        ctk.CTkLabel(
-            master=row1,
-            text="First Name:",
-            fg_color=PALETTE["bg_app"],
-            font=("Segoe UI", 11, "bold"),
-        ).grid(row=1, column=2, padx=15)
-
-        self.fname = ctk.CTkEntry(row1, width=205)
-        self.fname.grid(row=2, column=2, padx=15, pady=(0, 13))
-
-        ctk.CTkLabel(
-            master=row1,
-            text="Middle Name:",
-            fg_color=PALETTE["bg_app"],
-            font=("Segoe UI", 11, "bold"),
-        ).grid(row=1, column=3, padx=30)
-
-        self.mname = ctk.CTkEntry(row1, width=175)
-        self.mname.grid(row=2, column=3, padx=30, pady=(0, 13))
-
-        ctk.CTkLabel(
-            master=row1,
-            text="Username:",
-            fg_color=PALETTE["bg_app"],
-            font=("Segoe UI", 11, "bold"),
-        ).grid(row=3, column=1, padx=3)
-
-        self.username = ctk.CTkEntry(row1, width=175)
-        self.username.grid(row=4, column=1, padx=30, pady=(0, 13))
-
-        ctk.CTkLabel(
-            master=row1,
-            text="Email:",
-            fg_color=PALETTE["bg_app"],
-            font=("Segoe UI", 11, "bold"),
-        ).grid(row=3, column=2, padx=15)
-
-        self.email = ctk.CTkEntry(row1, width=205)
-        self.email.grid(row=4, column=2, padx=15, pady=(0, 13))
-
-        ctk.CTkLabel(
-            master=row1,
-            text="Contact Number:",
-            fg_color=PALETTE["bg_app"],
-            font=("Segoe UI", 11, "bold"),
-        ).grid(row=3, column=3, padx=30)
-
-        self.con = ctk.CTkEntry(row1, width=175)
-        self.con.grid(row=4, column=3, padx=30, pady=(0, 13))
-
-        row2 = ctk.CTkFrame(
-            master=self,
-            corner_radius=0,
-            fg_color=PALETTE["bg_app"]
-        )
-        row2.pack(fill="x", expand=True)
-        row2.pack_propagate(False)
-
-        ctk.CTkLabel(
-            master=row2,
-            text="Address:",
-            fg_color=PALETTE["bg_app"],
-            font=("Segoe UI", 11, "bold"),
-        ).grid(row=1, column=1, padx=30)
-
-        self.add = ctk.CTkEntry(row2, width=400)
-        self.add.grid(row=2, column=1, padx=30, pady=(0, 13))
-
-        ctk.CTkLabel(
-            master=row2,
-            text="Role:",
-            fg_color=PALETTE["bg_app"],
-            font=("Segoe UI", 11, "bold"),
-        ).grid(row=1, column=2, padx=30)
+            body, text="Role:", font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
+        ).grid(row=4, column=2, pady=(0, 2), sticky="w")
 
         self.role = ctk.CTkOptionMenu(
-            master=row2,
+            body,
             values=["Admin", "Customer"],
-            width=180,
+            width=204,
+            height=26,
+            corner_radius=6,
+            fg_color=PALETTE["teal_dark"],
+            button_color=PALETTE["teal_hover"],
+            button_hover_color=PALETTE["teal_hover"],
             anchor="center",
         )
-        self.role.grid(row=2, column=2, padx=30, pady=(0, 13))
-        
-        row3 = ctk.CTkFrame(
-            master=self,
+        self.role.grid(row=5, column=2, pady=(0, 8), sticky="w")
+
+        # Row 4: Password + Confirm Password split evenly (318px each + 16px gap = 652px)
+        pass_row = ctk.CTkFrame(
+            master=body,
             corner_radius=0,
             fg_color=PALETTE["bg_app"],
-            height=10
         )
-        row3.pack(fill="x", expand=True)
-        row3.pack_propagate(False)
+        pass_row.grid(row=6, column=0, columnspan=3, pady=(0, 10), sticky="ew")
+        pass_row.grid_columnconfigure((0, 1), weight=1, uniform="pass_cols")
 
         ctk.CTkLabel(
-            master=row3,
-            text="Password:",
-            fg_color=PALETTE["bg_app"],
-            font=("Segoe UI", 11, "bold"),
-        ).grid(row=1, column=1, padx=30)
+            pass_row, text="Password:", font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
+        ).grid(row=0, column=0, padx=(0, 8), pady=(0, 2), sticky="w")
 
-        self.epass = ctk.CTkEntry(row3, width=290)
-        self.epass.grid(row=2, column=1, padx=30, pady=(0, 13))
+        self.epass = ctk.CTkEntry(pass_row, width=318, height=26, corner_radius=6, show="*")
+        self.epass.grid(row=1, column=0, padx=(0, 8), sticky="ew")
 
         ctk.CTkLabel(
-            master=row3,
-            text="Confirm Password:",
-            fg_color=PALETTE["bg_app"],
-            font=("Segoe UI", 11, "bold"),
-        ).grid(row=1, column=2, padx=15)
+            pass_row, text="Confirm Password:", font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
+        ).grid(row=0, column=1, padx=(8, 0), pady=(0, 2), sticky="w")
 
-        self.cpass = ctk.CTkEntry(row3, width=290)
-        self.cpass.grid(row=2, column=2, padx=30, pady=(0, 13))
+        self.cpass = ctk.CTkEntry(pass_row, width=318, height=26, corner_radius=6, show="*")
+        self.cpass.grid(row=1, column=1, padx=(8, 0), sticky="ew")
 
+        # Actions
         ctk.CTkButton(
-            master=self,
+            body,
             text="Register",
             fg_color=PALETTE["teal_dark"],
+            hover_color=PALETTE["teal_hover"],
             font=("Segoe UI", 12, "bold"),
             text_color=PALETTE["text_dark"],
-            command=lambda: self.register_account
-        ).pack()
+            corner_radius=6,
+            height=30,
+            width=150,
+            command=self.register_account,
+        ).grid(row=8, column=0, columnspan=3, pady=(2, 2))
 
-
-        login_btn = ctk.CTkButton(
-            self,
+        ctk.CTkButton(
+            body,
             text="Already have an account? Sign in",
             font=("Segoe UI", 11, "bold"),
-            fg_color=PALETTE["bg_app"],
+            fg_color="transparent",
             hover_color=PALETTE["bg_app"],
             text_color=PALETTE["text_dark"],
             corner_radius=0,
-            height=27,
-            width=100,
+            height=22,
+            width=200,
             command=lambda: self.switch_page("login"),
-        )
-        login_btn.pack(pady=(10, 20), side="bottom")
-
+        ).grid(row=9, column=0, columnspan=3, pady=(0, 0))
     def sign_in(self):
         username_val = self.user_entry.get().strip()
         password_val = self.pass_entry.get().strip()
@@ -326,14 +281,25 @@ class Authentication(ctk.CTk):
         password = self.epass.get().strip()
         confirm_password = self.cpass.get().strip()
 
-        if password == confirm_password:
-            self.auth.register(fname, mname, lname, username, contact, email, address, password, role.lower())
-            self.switch_page("login")
 
-        else:
+        if not all([fname, lname, username, password, confirm_password]):
+            mbox.showerror("Error", "Please fill in all required fields.")
+            return
+
+        if password != confirm_password:
             mbox.showerror("Error", "Password doesn't match.")
             self.cpass.delete(0, "end")
             self.epass.delete(0, "end")
+            return
+
+        ok, msg = self.auth.register(
+            fname, mname, lname, username, contact, email, address, password, role.lower()
+        )
+        if ok:
+            mbox.showinfo("Success", msg)
+            self.switch_page("login")
+        else:
+            mbox.showerror("Registration Failed", msg)
 
 
     def switch_page(self, page_name):
