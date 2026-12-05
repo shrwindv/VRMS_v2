@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 import customtkinter as ctk
+from .query import Query
 
 # App Palletes
 PALETTE = {
@@ -15,15 +16,16 @@ PALETTE = {
 }
 
 class Navigation:
-    def __init__(self, navbar, sidebar, content, username):
+    def __init__(self, navbar, sidebar, content, user_id):
+        self.qry = Query()
         self.buttons = []
         self.navbar_frame = navbar
         self.sidebar = sidebar
         self.main_content = content
-        self.username = username
 
         self.current_page = None
         self.title_label = None
+        self.user_id = user_id
 
         self.title = self.update_title("dashboard")
         self.navbar()
@@ -31,6 +33,7 @@ class Navigation:
 
 
     def navbar(self):
+        self.user = self.qry.get_user_by_id(self.user_id)
         self.title_label = ctk.CTkLabel(
             master=self.navbar_frame,
             text=self.title,
@@ -41,7 +44,7 @@ class Navigation:
 
         ctk.CTkLabel(
             master=self.navbar_frame,
-            text=f"Welcome {self.username} (Admin)",
+            text=f"Welcome {self.user[3]} (Admin)",
             font=("Segoe UI", 14, "bold"),
             bg_color=PALETTE["teal_dark"],
         ).pack(side="right", padx=40)
@@ -89,7 +92,7 @@ class Navigation:
         ).pack(side="bottom", pady=28)
 
 
-    def show_page(self, page_name, qry):
+    def show_page(self, page_name):
         self.current_page = page_name
 
         # Update navbar title
@@ -110,21 +113,21 @@ class Navigation:
         # Display selected page
         if page_name == "dashboard":
             from .dashboard import Dashboard
-            Dashboard(self.main_content, qry)
+            Dashboard(self.main_content, self.qry)
 
         elif page_name == "vehicles":
             from .vehicles import Vehicles
-            Vehicles(self.main_content, qry)
+            Vehicles(self.main_content, self.qry)
         if page_name == "users":
             from .users import Users
-            Users(self.main_content, qry)
+            Users(self.main_content, self.qry)
 
         elif page_name == "rental":
             from .rental import Rental
-            Rental(self.main_content, qry)
+            Rental(self.main_content, self.qry)
         elif page_name == "history":
             from .history import History
-            History(self.main_content, qry)
+            History(self.main_content, self.qry)
 
         
     def update_title(self, page_name):

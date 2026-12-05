@@ -72,7 +72,7 @@ class Database:
             INSERT OR IGNORE INTO users (
                 user_fname, user_mname, user_lname, username, contact_num, email, address, password, role
             ) VALUES (
-                'Jean Ann', 'M.', 'Abayan', 'jeanann', '0985889', 'jeanannn@gmail.com', 'Headquarters', '123', 'customer'
+                'Juan', 'M.', 'Dela Cruz', 'juann', '0985889', 'juandel@gmail.com', 'Headquarters', '123', 'customer'
             )
         """)
 
@@ -84,12 +84,12 @@ class Database:
             )
         """)
 
-        self.cursor.execute("PRAGMA foreign_keys = ON;")
-        self.cursor.execute("""
-            INSERT INTO rental (
-                user_id, vehicle_id, status, rented_at, return_at
-            ) VALUES (
-                2, 2, 'rented', date('2005-09-04'), date('2006-01-10')
-            )
-        """)
+        # self.cursor.execute("PRAGMA foreign_keys = ON;")
+        # self.cursor.execute("""
+        #     INSERT INTO rental (
+        #         user_id, vehicle_id, status, rented_at, return_at
+        #     ) VALUES (
+        #         2, 2, 'rented', date('2005-09-04'), date('2006-01-10')
+        #     )
+        # """)
         self.conn.commit()
