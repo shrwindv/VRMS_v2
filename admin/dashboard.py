@@ -2,7 +2,7 @@
 import tkinter as tk
 from tkinter import ttk
 import customtkinter as ctk
-from .query import Query
+from datetime import datetime
 
 # App Palletes
 PALETTE = {
@@ -18,142 +18,199 @@ PALETTE = {
 
 class Dashboard:
 
-    def __init__(self, parent):
+    def __init__(self, parent, qry):
         self.parent = parent
-        ctk.CTkLabel(master=self.parent, text="haha").pack()
+        self.qry = qry
 
-        ctk.CTkScrollableFrame(master=parent,
-                               height=900).pack()
+        scrollable_dashboard = ctk.CTkScrollableFrame(
+            master=self.parent,
+            fg_color=PALETTE["bg_app"]
+        )
+        scrollable_dashboard.pack(fill="both", expand=True)
 
-        # style = ttk.Style()
-        # qry = Query()
-        # page_title = tk.Label(
-        #     self.parent,
-        #     text = "Dashboard",
-        #     font = ("Segoe UI", 20, "bold"),
-        #     bg = PALETTE["bg_app"][0],
-        # )
-        # page_title.pack(pady=(30,0), padx=(50, 0), side="top", anchor="w")
+        header_row = ctk.CTkFrame(
+            master = scrollable_dashboard,
+            fg_color="transparent"
+        )
+        header_row.pack(fill="x", pady=(30, 20))
 
-        # card_holder = tk.Frame(
-        #     self.parent,
-        #     width=800,
-        #     height=160,
-        #     bg=PALETTE["bg_app"][0],
-        # )
-        # card_holder.pack(fill="x", padx=100, pady=50, side="top")
-        # card_holder.pack_propagate(False)
+        ctk.CTkLabel(
+            master = header_row,
+            text = "Dashboard",
+            font = ("Segoe UI", 20, "bold"),
+            fg_color = PALETTE["bg_app"],
+            text_color=PALETTE["text_dark"]
+        ).pack(anchor="w", padx=(30, 0))
 
-        # # 1. Configure columns 0, 1, 2 to expand and share space evenly
-        # card_holder.grid_columnconfigure(0, weight=1)
-        # card_holder.grid_columnconfigure(1, weight=1)
-        # card_holder.grid_columnconfigure(2, weight=1)
-        
-        # usr = qry.count_users()
-        # vhs = qry.count_vehicles()
-        # unr = qry.count_unreturned()
+        ctk.CTkLabel(
+            master = header_row,
+            text="Overview of system users, fleet inventory, and active rentals",
+            font=("Segoe UI", 12),
+            text_color=PALETTE["text_muted"]
+        ).pack(anchor="w", pady=(2, 0), padx=(30,0))
 
-        # # 2. Loop from 0 to 2 so they center neatly inside the configured columns
-        # for i in range(3):
-        #     card = tk.Frame(
-        #         card_holder,
-        #         bg=PALETTE["card"][0],
-        #         bd=2,
-        #         relief="ridge",
-        #         height=140,  # Adjusted slightly to fit comfortably inside the 160px height card_holder
-        #         width=200,
-        #     )
-        #     card.grid(row=0, column=i, padx=10, pady=10, sticky="n")
-        #     card.pack_propagate(False) # Optional: if you want the card dimensions strictly locked
-        #     tk.Label(
-        #         card,
-        #         text = usr if i == 0 else (vhs if i == 1 else unr),
-        #         fg = "#676D6F",
-        #         bg = "#FFFFFF",
-        #         font =("Verdana", 30, "bold")
-        #     ).pack(expand=True, pady=(30, 0))
-        #     tk.Label(
-        #         card,
-        #         text = "Users" if i == 0 else ("Total No. of Vehicles" if i == 1 else "Unreturned Vehicle/s"),
-        #         pady = 0,
-        #         bg = "#FFFFFF",
-        #         font = ("Verdana", 10, "bold")
-        #     ).pack(expand=True)
+        self.cards(scrollable_dashboard)
+        self.table(scrollable_dashboard)
 
-        # tk.Label(self.parent, text="Recently Rented:", bg="#FFFFFF").pack(padx=100, anchor="nw")
+    def cards(self, scrollable_dashboard):
+        self.kpi_labels = {}  # clear old references if rebuilding the dashboard
+        card_holder = ctk.CTkFrame(
+                master=scrollable_dashboard,
+                width=800,
+                height=220,
+                fg_color=PALETTE["bg_app"],
+            )
+        card_holder.pack(fill="x", padx=100, side="top")
+        card_holder.pack_propagate(False)
+        card_holder.grid_columnconfigure((0, 1, 2), weight=1, uniform="cards")
 
-        # history = qry.dashboard_tb()
-        # count = len(history)
+        specs = [
+            ("users", "Users", "#0F766E"),
+            ("vehicles", "Total No. of Vehicles", "#0284C7"),
+            ("unreturned", "Unreturned Vehicle/s", "#D97706"),
+        ]
 
-        # thead = ["Username", "Vehicle", "Rented - Return"]
+        for i, (key, title, accent_color) in enumerate(specs):
+            card = ctk.CTkFrame(
+                master=card_holder,
+                fg_color=PALETTE["card"],
+                border_width=1,
+                border_color=PALETTE["text_dark"],
+                corner_radius=12,
+                height=190,
+                width=200,
+            )
+            card.grid(row=0, column=i, padx=10, pady=10, sticky="n")
+            card.pack_propagate(False)
 
-        # table = tk.Frame(
-        #     self.parent,
-        #     height=50 * (count + 1),
-        #     bg="#FFFFFF",
-        #     bd=2,
-        #     relief="ridge"
-        # )
+            ctk.CTkFrame(card, height=5, corner_radius=0, fg_color=accent_color).pack(
+                fill="x", side="top"
+            )
 
-        # table.pack(fill="x", padx=100, pady=20)
-        # table.pack_propagate(False)
+            count_lbl = ctk.CTkLabel(
+                master=card,
+                text="0",
+                fg_color="transparent",
+                text_color=PALETTE["text_dark"],
+                font=("Verdana", 38, "bold"),
+                justify="center",
+            )
+            count_lbl.pack(expand=True, pady=(18, 0))
+            self.kpi_labels[key] = count_lbl
 
-        # # Configure columns
-        # for index in range(len(thead)):
-        #     table.grid_columnconfigure(index, weight=1)
+            ctk.CTkLabel(
+                master=card,
+                text=title,
+                fg_color="transparent",
+                text_color=PALETTE["text_dark"],
+                font=("Verdana", 10, "bold"),
+            ).pack(pady=(0, 14))
 
-        # # Header
-        # for index, th in enumerate(thead):
-        #     head = tk.Frame(
-        #         table,
-        #         height=43,
-        #         bg="#FFFFFF",
-        #         bd=1,
-        #         relief="solid"
-        #     )
+        self.refresh_counts()
 
-        #     head.grid(row=0, column=index, sticky="nsew", padx=1, pady=1)
-        #     head.grid_propagate(False)
+    def table(self, scrollable_dashboard):
+        self.table_frame = ctk.CTkFrame(
+            master=scrollable_dashboard,
+            fg_color=PALETTE["card"],
+            corner_radius=12,
+        )
+        self.table_frame.pack(fill="both", expand=True, padx=24, pady=24, ipadx=100)
 
-        #     tk.Label(
-        #         head,
-        #         text=th,
-        #         bg="#FFFFFF",
-        #         font=("Verdana", 10, "bold")
-        #     ).pack(fill="both", expand=True)
+        self.refresh_table()
 
-        # # Data rows
-        # for row_index, record in enumerate(history, start=1):
+    def refresh_counts(self):
+        counts = {
+            "users": self.qry.count_users(),
+            "vehicles": self.qry.count_vehicles(),
+            "unreturned": self.qry.count_unreturned(),
+        }
 
-        #     values = [
-        #         record[1] + " " + record[3],
-        #         record[5],
-        #         record[8]
-        #     ]
+        for key, lbl in self.kpi_labels.items():
+            if lbl.winfo_exists():
+                lbl.configure(text=str(counts[key]))
 
-        #     for column_index, value in enumerate(values):
+    def refresh_table(self):
+        for widget in self.table_frame.winfo_children():
+            widget.destroy()
 
-        #         cell = tk.Frame(
-        #             table,
-        #             height=42,
-        #             bg="#FFFFFF",
-        #             bd=1,
-        #             relief="solid"
-        #         )
+        history = self.qry.dashboard_tb()
 
-        #         cell.grid(
-        #             row=row_index,
-        #             column=column_index,
-        #             sticky="nsew",
-        #             padx=1,
-        #             pady=1
-        #         )
+        # Show empty state if there are no records
+        if not history:
+            empty_box = ctk.CTkFrame(
+                self.table_frame,
+                fg_color="transparent",
+            )
+            empty_box.pack(expand=True, pady=40)
 
-        #         cell.grid_propagate(False)
+            ctk.CTkLabel(
+                empty_box,
+                text="No rental records yet",
+                font=("Verdana", 12, "bold"),
+                text_color="#0f172a",
+            ).pack(pady=(0, 4))
 
-        #         tk.Label(
-        #             cell,
-        #             text=value,
-        #             bg="#FFFFFF",
-        #             font=("Verdana", 10)
-        #         ).pack(fill="both", expand=True)
+            ctk.CTkLabel(
+                empty_box,
+                text="New vehicle rentals and return schedules will appear here automatically once added.",
+                font=("Verdana", 10),
+                text_color="#64748b",
+            ).pack()
+            return
+
+        # Otherwise, build the bordered table
+        header = ["#", "Name", "Vehicle - Plate Number", "Rented", "Return Schedule"]
+        for col in range(len(header)):
+            self.table_frame.grid_columnconfigure(col, weight=1)
+
+        for col, text in enumerate(header):
+            cell = ctk.CTkFrame(
+                self.table_frame,
+                fg_color="#f1f5f9",
+                border_width=1,
+                border_color="#cbd5e1",
+                corner_radius=0,
+            )
+            cell.grid(row=0, column=col, sticky="nsew")
+            ctk.CTkLabel(
+                cell,
+                text=text,
+                font=("Verdana", 10, "bold"),
+                text_color="#0f172a",
+            ).pack(padx=16, pady=8, anchor="w")
+
+        rows = []
+        for i, item in enumerate(history, start=1):
+            if item[9]:
+                rent = datetime.strptime(str(item[9]).split(" ")[0], "%Y-%m-%d").strftime("%b %d, %Y")
+            else:
+                rent = "N/A"
+
+            if item[10]:
+                retrn = datetime.strptime(str(item[10]).split(" ")[0], "%Y-%m-%d").strftime("%b %d, %Y")
+            else:
+                retrn = "Pending"
+            rows.append([
+                i,
+                f"{item[1]} {item[3]}",
+                f"{item[6]} - {item[5]}",
+                rent,
+                retrn,
+            ])
+
+        for r, row in enumerate(rows, start=1):
+            for col, val in enumerate(row):
+                cell = ctk.CTkFrame(
+                    self.table_frame,
+                    fg_color="transparent",
+                    border_width=1,
+                    border_color="#cbd5e1",
+                    corner_radius=0,
+                )
+                cell.grid(row=r, column=col, sticky="nsew")
+                ctk.CTkLabel(
+                    cell,
+                    text=str(val),
+                    font=("Verdana", 10),
+                    text_color="#334155",
+                ).pack(padx=16, pady=6, anchor="w")

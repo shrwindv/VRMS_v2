@@ -44,18 +44,19 @@ class Query(Database):
                    u.user_mname,
                    u.user_lname,
                    v.vehicle_id,
+                   v.plate_no,
                    v.vehicle_name,
                    r.vehicle_id,
                    r.user_id,
-                   r.created_at,
-                   r.updated_at,
+                   r.rented_at,
+                   r.return_at,
                    r.status
                 FROM rental r
             INNER JOIN vehicle v ON v.vehicle_id = r.vehicle_id
             INNER JOIN users u ON u.user_id = r.user_id
             WHERE r.status = 'rented'
             
-            LIMIT 11
+            LIMIT 10
         """)
         num = self.cursor.fetchall()
         return num

@@ -89,7 +89,7 @@ class Navigation:
         ).pack(side="bottom", pady=28)
 
 
-    def show_page(self, page_name):
+    def show_page(self, page_name, qry):
         self.current_page = page_name
 
         # Update navbar title
@@ -110,21 +110,21 @@ class Navigation:
         # Display selected page
         if page_name == "dashboard":
             from .dashboard import Dashboard
-            Dashboard(self.main_content)
+            Dashboard(self.main_content, qry)
 
         elif page_name == "vehicles":
             from .vehicles import Vehicles
-            Vehicles(self.main_content)
+            Vehicles(self.main_content, qry)
         if page_name == "users":
             from .users import Users
-            Users(self.main_content)
+            Users(self.main_content, qry)
 
         elif page_name == "rental":
             from .rental import Rental
-            Rental(self.main_content)
+            Rental(self.main_content, qry)
         elif page_name == "history":
             from .history import History
-            History(self.main_content)
+            History(self.main_content, qry)
 
         
     def update_title(self, page_name):
