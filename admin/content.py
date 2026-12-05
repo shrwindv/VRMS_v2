@@ -1,19 +1,16 @@
 import tkinter as tk
 import customtkinter as ctk
-from .nav import PALETTE, Navigation
+from .nav import *
 from tkinter import messagebox as mbox
-from .query import Query
 
 class MainContent:
 
     def __init__(self, user_id):
-        self.qry = Query()
         self.window = ctk.CTk()
         self.window.title("Vehicle Rental Management System")
         self.window.minsize(1300, 750)
         self.window.configure(bg=PALETTE["bg_app"])
         ctk.set_appearance_mode("light")
-        self.user = self.qry.get_user_by_id(user_id)
         
         # Top Navigation Bar _________________________________________________________________________________
         self.navbar_frame = ctk.CTkFrame(
@@ -52,9 +49,9 @@ class MainContent:
             self.navbar_frame,
             self.sidebar_frame,
             self.main_content,
-            self.user[1]
+            user_id
         )
-        self.navigation.show_page("dashboard", self.qry)
+        self.navigation.show_page("dashboard")
 
         self.window.mainloop()
 
