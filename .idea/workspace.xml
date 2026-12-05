@@ -5,8 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="08200c62-87a0-4917-9e97-466173b65973" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/authentication.py" beforeDir="false" afterPath="$PROJECT_DIR$/authentication.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/authentication.py" beforeDir="false" afterPath="$PROJECT_DIR$/pages/authentication.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/admin/nav.py" beforeDir="false" afterPath="$PROJECT_DIR$/admin/nav.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/rental_system.db" beforeDir="false" afterPath="$PROJECT_DIR$/rental_system.db" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -256,6 +256,7 @@
       <workItem from="1795859683957" duration="3423000" />
       <workItem from="1795913232758" duration="2733000" />
       <workItem from="1796032131576" duration="21348000" />
+      <workItem from="1796480493601" duration="1039000" />
     </task>
     <servers />
   </component>
@@ -265,7 +266,7 @@
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/VRMS_v2$dashboard.coverage" NAME="dashboard Coverage Results" MODIFIED="1795876225855" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
     <SUITE FILE_PATH="coverage/VRMS_v2$content.coverage" NAME="content Coverage Results" MODIFIED="1795876200722" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
-    <SUITE FILE_PATH="coverage/VRMS_v2$authentication.coverage" NAME="authentication Coverage Results" MODIFIED="1796056756596" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/VRMS_v2$authentication.coverage" NAME="authentication Coverage Results" MODIFIED="1796480926498" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/VRMS_v2$.coverage" NAME=" Coverage Results" MODIFIED="1795873841965" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/VRMS_v2$try.coverage" NAME="try Coverage Results" MODIFIED="1795921477353" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
