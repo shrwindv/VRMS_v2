@@ -1,4 +1,3 @@
-import tkinter as tk
 import customtkinter as ctk
 from .nav import *
 from tkinter import messagebox as mbox
@@ -51,7 +50,7 @@ class MainContent:
             self.main_content,
             user_id
         )
-        self.navigation.show_page("dashboard")
+        self.navigation.show_page("vehicles")
 
         self.window.mainloop()
 

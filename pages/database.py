@@ -76,13 +76,13 @@ class Database:
             )
         """)
 
-        self.cursor.execute("""
-            INSERT INTO vehicle (
-                plate_no, vehicle_name, vehicle_price, description, file_name
-            ) VALUES (
-                'V001', 'Toyota', 9000.9, 'world hello', 'car1.png'
-            )
-        """)
+        # self.cursor.execute("""
+        #     INSERT INTO vehicle (
+        #         plate_no, vehicle_name, vehicle_price, description, file_name
+        #     ) VALUES (
+        #         'V001', 'Toyota', 9000.9, 'world hello', 'car1.png'
+        #     )
+        # """)
 
         # self.cursor.execute("PRAGMA foreign_keys = ON;")
         # self.cursor.execute("""

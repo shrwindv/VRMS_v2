@@ -1,7 +1,4 @@
-import tkinter as tk
-from tkinter import ttk
 import customtkinter as ctk
-from .query import Query
 
 class History:
     def __init__(self, parent):
@@ -9,10 +6,9 @@ class History:
         self.create_widgets()
 
     def create_widgets(self):
-        style = ttk.Style()
-        qry = Query()
 # ___________________________________________________________________________________________________
 # left & right Frames
+
 
         left = tk.LabelFrame(
             self.parent,

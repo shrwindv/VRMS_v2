@@ -5,3 +5,7 @@ py -m ensurepip --upgrade
 py -m pip install customtkinter
 
 python.exe -m pip install --upgrade pip
+
+pip install pillow
+
+py -m pip install pillow

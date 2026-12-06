@@ -11,9 +11,9 @@ class Auth_Page(Database):
         user = self.cursor.fetchone()
         
         if user:
-            return user[0]
+            return user[0], user[2]
         else:
-            return 0
+            return 0, False
     def register(self, fname, mname, lname, username, contact, email, address, password, role):
         try:
             self.cursor.execute(

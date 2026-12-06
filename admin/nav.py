@@ -1,5 +1,5 @@
-import tkinter as tk
-from tkinter import ttk
+import importlib
+import sys
 import customtkinter as ctk
 from .query import Query
 
@@ -26,6 +26,14 @@ class Navigation:
         self.current_page = None
         self.title_label = None
         self.user_id = user_id
+
+
+        # Always bind F5; check inside the lambda if a page is active
+        self.main_content.winfo_toplevel().bind(
+            "<F5>",
+            lambda e: self.show_page(self.current_page_name) if self.current_page_name else None
+        )
+
 
         self.title = self.update_title("dashboard")
         self.navbar()
@@ -112,20 +120,32 @@ class Navigation:
 
         # Display selected page
         if page_name == "dashboard":
+            if "admin.dashboard" in sys.modules:
+                importlib.reload(sys.modules["admin.dashboard"])
             from .dashboard import Dashboard
             Dashboard(self.main_content, self.qry)
 
         elif page_name == "vehicles":
+            if "admin.vehicles" in sys.modules:
+                importlib.reload(sys.modules["admin.vehicles"])
             from .vehicles import Vehicles
-            Vehicles(self.main_content, self.qry)
+            self.current_page = Vehicles(self.main_content, self.qry)
+
         if page_name == "users":
+            if "admin.users" in sys.modules:
+                importlib.reload(sys.modules["admin.users"])
             from .users import Users
             Users(self.main_content, self.qry)
 
         elif page_name == "rental":
+            if "admin.rental" in sys.modules:
+                importlib.reload(sys.modules["admin.rental"])
             from .rental import Rental
             Rental(self.main_content, self.qry)
+
         elif page_name == "history":
+            if "admin.history" in sys.modules:
+                importlib.reload(sys.modules["admin.history"])
             from .history import History
             History(self.main_content, self.qry)
 

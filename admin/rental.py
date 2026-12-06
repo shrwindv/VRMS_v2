@@ -1,7 +1,4 @@
-import tkinter as tk
-from tkinter import ttk
 import customtkinter as ctk
-from .query import Query
 
 class Rental:
     def __init__(self, parent):
@@ -9,9 +6,6 @@ class Rental:
         self.create_widgets()
 
     def create_widgets(self):
-        style = ttk.Style()
-        qry = Query()
-# ___________________________________________________________________________________________________
 # left & right Frames
 
         left = tk.LabelFrame(

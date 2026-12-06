@@ -248,6 +248,7 @@ class Authentication(ctk.CTk):
             width=200,
             command=lambda: self.switch_page("login"),
         ).grid(row=9, column=0, columnspan=3, pady=(0, 0))
+
     def sign_in(self):
         username_val = self.user_entry.get().strip()
         password_val = self.pass_entry.get().strip()
@@ -256,13 +257,20 @@ class Authentication(ctk.CTk):
             mbox.showerror("Error", "Please enter your username and password.")
             self.user_entry.focus()
             return
-        id = self.auth.verify_login(username_val, password_val)
+        id, role = self.auth.verify_login(username_val, password_val)
         self._id = id
+        self.role = role
         
-        if id != 0:
+        if id != 0 and role == 'admin':
             from admin.content import MainContent
             self.withdraw()
             MainContent(self._id)
+            
+        elif id != 0 and role == 'customer':
+            from users.content import MainContent
+            self.withdraw()
+            MainContent(self.id)
+
         else:
             self.error_mess.configure(text_color="red")
             self.user_entry.delete(0, "end")
