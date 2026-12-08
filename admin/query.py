@@ -9,6 +9,11 @@ class Query(Database):
     def __init__(self):
         super().__init__()
 
+    def get_vehicles(self):
+        self.cursor.execute("SELECT * FROM vehicle")
+        num = self.cursor.fetchall()
+        return num
+
     def get_user_by_id(self, user_id):
         self.cursor.execute("""
             SELECT * FROM users WHERE user_id = ?
@@ -60,3 +65,30 @@ class Query(Database):
         """)
         num = self.cursor.fetchall()
         return num
+
+    def add_vehicle(self, plate, name, price, desc, img) -> None:
+        self.cursor.execute("""
+            INSERT INTO vehicle (
+                plate_no, vehicle_name, vehicle_price, file_name, description
+            ) VALUES ( ?,?,?,?,? )
+        """, (plate, name, price, img, desc))
+        self.conn.commit() 
+
+    def delete_vehicle(self, id) -> None:
+        self.cursor.execute("DELETE FROM vehicle WHERE vehicle_id = ?", (id,))
+        self.conn.commit() 
+
+    def edit_vehicle(self, v_id, plate, name, price, desc, img) -> None:
+        self.cursor.execute("""
+            UPDATE vehicle 
+                SET 
+                    plate_no = ?,
+                    vehicle_name = ?,
+                    vehicle_price = ?,
+                    file_name = ?,
+                    description = ?
+                WHERE
+                    vehicle_id = ?
+        """, (plate, name, price, img, desc, v_id))
+        self.conn.commit()
+

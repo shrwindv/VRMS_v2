@@ -258,6 +258,7 @@ class VehicleRentalApp(ctk.CTk):
             show="headings",
             style="Vehicles.Treeview",
         )
+        
         self.tree.heading("id", text="ID")
         self.tree.heading("name", text="Vehicle Name")
         self.tree.heading("type", text="Type")

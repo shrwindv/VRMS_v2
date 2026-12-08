@@ -5,7 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="08200c62-87a0-4917-9e97-466173b65973" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/admin/query.py" beforeDir="false" afterPath="$PROJECT_DIR$/admin/query.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/admin/vehicles.py" beforeDir="false" afterPath="$PROJECT_DIR$/admin/vehicles.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/database.py" beforeDir="false" afterPath="$PROJECT_DIR$/pages/database.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rental_system.db" beforeDir="false" afterPath="$PROJECT_DIR$/rental_system.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/try.py" beforeDir="false" afterPath="$PROJECT_DIR$/try.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -257,6 +262,10 @@
       <workItem from="1796480493601" duration="1039000" />
       <workItem from="1796515255057" duration="3771000" />
       <workItem from="1796556078655" duration="9486000" />
+      <workItem from="1796624606377" duration="923000" />
+      <workItem from="1796682120817" duration="4466000" />
+      <workItem from="1796706589436" duration="801000" />
+      <workItem from="1796715686187" duration="4439000" />
     </task>
     <servers />
   </component>
@@ -266,7 +275,7 @@
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/VRMS_v2$dashboard.coverage" NAME="dashboard Coverage Results" MODIFIED="1795876225855" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
     <SUITE FILE_PATH="coverage/VRMS_v2$content.coverage" NAME="content Coverage Results" MODIFIED="1795876200722" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
-    <SUITE FILE_PATH="coverage/VRMS_v2$authentication.coverage" NAME="authentication Coverage Results" MODIFIED="1796567784681" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/VRMS_v2$authentication.coverage" NAME="authentication Coverage Results" MODIFIED="1796722984487" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/VRMS_v2$.coverage" NAME=" Coverage Results" MODIFIED="1795873841965" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/VRMS_v2$try.coverage" NAME="try Coverage Results" MODIFIED="1795921477353" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>

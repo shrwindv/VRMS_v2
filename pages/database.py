@@ -26,8 +26,8 @@ class Database:
                 plate_no TEXT NOT NULL,
                 vehicle_name TEXT NOT NULL,
                 vehicle_price REAL NOT NULL,
-                description TEXT,
-                file_name TEXT NOT NULL
+                file_name TEXT NOT NULL,
+                description TEXT
             )
         """)
         
