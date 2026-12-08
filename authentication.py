@@ -162,7 +162,6 @@ class Authentication(ctk.CTk):
         # Row 2: Username / Email / Contact Number
         for col, (label_txt, attr, w) in enumerate([
             ("Username:", "username", 204),
-            ("Email:", "email", 204),
             ("Contact Number:", "con", 204),
         ]):
             pad_r = 16 if col < 2 else 0
@@ -283,7 +282,6 @@ class Authentication(ctk.CTk):
         mname = self.mname.get().strip()
         username = self.username.get().strip()
         contact = self.con.get().strip()
-        email = self.email.get().strip()
         address = self.add.get().strip()
         role = self.role.get().strip()
         password = self.epass.get().strip()
@@ -301,7 +299,7 @@ class Authentication(ctk.CTk):
             return
 
         ok, msg = self.auth.register(
-            fname, mname, lname, username, contact, email, address, password, role.lower()
+            fname, mname, lname, username, contact, address, password, role.lower()
         )
         if ok:
             mbox.showinfo("Success", msg)

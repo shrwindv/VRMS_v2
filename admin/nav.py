@@ -52,7 +52,7 @@ class Navigation:
 
         ctk.CTkLabel(
             master=self.navbar_frame,
-            text=f"Welcome {self.user[3].capitalize()} ({self.user[9].capitalize()})",
+            text=f"Welcome {self.user[3].capitalize()} ({self.user[8].capitalize()})",
             font=("Segoe UI", 14, "bold"),
             bg_color=PALETTE["teal_dark"],
         ).pack(side="right", padx=40)

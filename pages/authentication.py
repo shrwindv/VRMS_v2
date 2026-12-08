@@ -14,7 +14,7 @@ class Auth_Page(Database):
             return user[0], user[2]
         else:
             return 0, False
-    def register(self, fname, mname, lname, username, contact, email, address, password, role):
+    def register(self, fname, mname, lname, username, contact, address, password, role):
         try:
             self.cursor.execute(
                 """
@@ -24,19 +24,18 @@ class Auth_Page(Database):
                     user_lname,
                     username,
                     contact_num,
-                    email,
                     address,
                     password,
                     role
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """,
-                (fname, mname, lname, username, contact, email, address, password, role),
+                (fname, mname, lname, username, contact, address, password, role),
             )
             self.conn.commit()
             return True, "Account registered successfully."
         except sqlite3.IntegrityError as e:
             self.conn.rollback()
-            return False, f"Username or email already exists ({e})."
+            return False, f"Username already exists ({e})."
         except sqlite3.Error as e:
             self.conn.rollback()
             return False, f"Database error: {e}"
