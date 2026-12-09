@@ -5,7 +5,7 @@ class Database:
         self.conn = sqlite3.connect("rental_system.db")
         self.cursor = self.conn.cursor()
 
-        self.cursor.execute("DROP TABLE IF EXISTS users")
+        # self.cursor.execute("DROP TABLE IF EXISTS users")
         
         self.cursor.execute("""
             CREATE TABLE IF NOT EXISTS users (
