@@ -52,7 +52,7 @@ class Navigation:
 
         ctk.CTkLabel(
             master=self.navbar_frame,
-            text=f"Welcome {self.user[3].capitalize()} ({self.user[8].capitalize()})",
+            text=f"Welcome {self.user[2].capitalize()} ({self.user[6].capitalize()})",
             font=("Segoe UI", 14, "bold"),
             bg_color=PALETTE["teal_dark"],
         ).pack(side="right", padx=40)
@@ -61,7 +61,7 @@ class Navigation:
         buttons = [
             ("⊞  Dashboard", "dashboard"),
             ("🚗 Vehicles", "vehicles"),
-            ("👥 Users", "users"),
+            ("👥 Customers", "customer"),
             ("📋 Rent & Return", "rental"),
             ("🕒 History", "history")
         ]
@@ -131,7 +131,7 @@ class Navigation:
             from .vehicles import Vehicles
             self.current_page = Vehicles(self.main_content, self.qry)
 
-        if page_name == "users":
+        if page_name == "customer":
             if "admin.users" in sys.modules:
                 importlib.reload(sys.modules["admin.users"])
             from .users import Users

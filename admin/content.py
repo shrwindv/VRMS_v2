@@ -50,7 +50,7 @@ class MainContent:
             self.main_content,
             user_id
         )
-        self.navigation.show_page("vehicles")
+        self.navigation.show_page("rental")
 
         self.window.mainloop()
 

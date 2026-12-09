@@ -5,19 +5,18 @@ class Database:
         self.conn = sqlite3.connect("rental_system.db")
         self.cursor = self.conn.cursor()
 
-        # self.cursor.execute("DROP TABLE IF EXISTS users")
+        self.cursor.execute("DROP TABLE IF EXISTS users")
         
         self.cursor.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 user_id INTEGER PRIMARY KEY AUTOINCREMENT,
                 user_fname TEXT NOT NULL,
-                user_mname TEXT,
                 user_lname TEXT NOT NULL,
                 username TEXT UNIQUE NOT NULL,
                 contact_num TEXT UNIQUE NOT NULL,
                 address TEXT NOT NULL,
-                password TEXT NOT NULL,
-                role TEXT CHECK(role IN ('customer', 'admin')) DEFAULT 'customer'
+                role TEXT CHECK(role IN ('customer', 'admin')) DEFAULT 'customer',
+                password TEXT NOT NULL
             )
         """)
         
@@ -63,17 +62,17 @@ class Database:
         # Hardcoded Admin
         self.cursor.execute("""
             INSERT OR IGNORE INTO users (
-                user_fname, user_mname, user_lname, username, contact_num, address, password, role
+                user_fname, user_lname, username, contact_num, address, password, role
             ) VALUES (
-                'Sherwin Dave', 'Belleza', 'Parado', 'shrwndave', '09317445560', 'Headquarters', 'admin123', 'admin'
+                'Sherwin Dave', 'Parado', 'shrwndave', '09317445560', 'Headquarters', 'admin123', 'admin'
             )
         """)
 
         self.cursor.execute("""
             INSERT OR IGNORE INTO users (
-                user_fname, user_mname, user_lname, username, contact_num, address, password, role
+                user_fname, user_lname, username, contact_num, address, password, role
             ) VALUES (
-                'Juan', 'M.', 'Dela Cruz', 'juann', '0985889', 'Headquarters', '123', 'customer'
+                'Juan', 'Dela Cruz', 'juann', '0985889', 'Headquarters', '123', 'customer'
             )
         """)
 

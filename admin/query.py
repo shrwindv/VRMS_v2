@@ -9,6 +9,52 @@ class Query(Database):
     def __init__(self):
         super().__init__()
 
+    def get_unreturnedVH(self):
+        self.cursor.execute("""SELECT
+                r.rent_id,
+                CONCAT(u.user_lname, ', ', u.user_fname) AS user,
+                u.contact_num,
+                CONCAT(v.plate_no, ' - ', v.vehicle_name) AS vehicle_detail,
+                return_at
+            FROM rental r
+            INNER JOIN users u ON u.user_id = r.user_id
+            INNER JOIN vehicle v ON v.vehicle_id = r.vehicle_id
+            WHERE r.status = 'rented'
+        """)
+        return self.cursor.fetchall()
+
+    def get_vehiclesToRent(self):
+        self.cursor.execute("""SELECT
+                v.vehicle_id,
+                CONCAT(v.plate_no, ' - ', v.vehicle_name) AS vehicle
+            FROM vehicle v
+            WHERE NOT EXISTS (
+                SELECT 1
+                FROM rental r
+                WHERE r.vehicle_id = v.vehicle_id
+                AND r.status IN ('rented', 'reserved')
+            )
+        """)
+        return self.cursor.fetchall()
+
+    def get_usersToRent(self):
+        self.cursor.execute("""SELECT
+                u.user_id,
+                CONCAT(u.user_lname, ', ', u.user_fname) AS user
+            FROM users u
+            WHERE NOT EXISTS (
+                SELECT 1
+                FROM rental r
+                WHERE r.user_id = u.user_id
+                AND r.status IN ('rented', 'reserved')
+            ) AND u.role = 'customer'
+        """)
+        return self.cursor.fetchall()
+
+    def get_users(self):
+        self.cursor.execute("SELECT * FROM USERS WHERE role == 'customer'")
+        return self.cursor.fetchall()
+
     def get_vehicles(self):
         self.cursor.execute("SELECT * FROM vehicle")
         num = self.cursor.fetchall()
@@ -44,18 +90,10 @@ class Query(Database):
 
     def dashboard_tb(self):
         self.cursor.execute("""
-            SELECT u.user_id,
-                   u.user_fname,
-                   u.user_mname,
-                   u.user_lname,
-                   v.vehicle_id,
-                   v.plate_no,
-                   v.vehicle_name,
-                   r.vehicle_id,
-                   r.user_id,
+            SELECT CONCAT(u.user_lname || ', ' || u.user_fname),
+                   CONCAT(v.plate_no || ' - ' || v.vehicle_name),
                    r.rented_at,
-                   r.return_at,
-                   r.status
+                   r.return_at
                 FROM rental r
             INNER JOIN vehicle v ON v.vehicle_id = r.vehicle_id
             INNER JOIN users u ON u.user_id = r.user_id
@@ -92,3 +130,45 @@ class Query(Database):
         """, (plate, name, price, img, desc, v_id))
         self.conn.commit()
 
+    def add_user(self, fname, lname, username, contact, address, role) -> None:
+        self.cursor.execute("""
+            INSERT INTO users (user_fname, user_lname, username, contact_num, address, password, role)
+            VALUES (?,?,?,?,?,?,?)
+        """, (fname, lname, username, contact, address, lname, role))
+        self.conn.commit()
+
+    def edit_user(self, id, fname, lname, username, contact, address, role) -> None:
+        self.cursor.execute("""
+            UPDATE users
+                SET user_fname = ?,
+                    user_lname = ?,
+                    username = ?,
+                    contact_num = ?,
+                    address = ?,
+                    role = ?
+                WHERE user_id = ?
+        """, (fname, lname, username, contact, address, role, id))
+        self.conn.commit()
+
+    def delete_user(self, id) -> None:
+        self.cursor.execute("DELETE FROM users WHERE user_id = ?", (id,))
+        self.conn.commit()
+
+    def add_rental(self, user, vehicle, rent, return_date):
+        self.cursor.execute("PRAGMA foreign_keys = ON;")
+        self.cursor.execute("""
+            INSERT INTO rental (user_id, vehicle_id, status, rented_at, return_at)
+            VALUES (?,?,?,?,?)
+        """, (user, vehicle, "rented", rent, return_date))
+        self.conn.commit()
+
+    def return_rental(self, rent_id, returned_at):
+        self.cursor.execute(
+            """
+            UPDATE rental
+            SET status = 'returned', return_at = ?
+            WHERE rent_id = ?
+            """,
+            (returned_at, rent_id),
+        )
+        self.conn.commit()
