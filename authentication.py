@@ -144,7 +144,6 @@ class Authentication(ctk.CTk):
         )
         body.pack(fill="both", expand=True, padx=24, pady=(10, 8))
 
-        # Row 1: Last / First / Middle Name
         for col, (label_txt, attr, w) in enumerate([
             ("Last Name:", "lname", 204),
             ("First Name:", "fname", 204),
@@ -159,7 +158,6 @@ class Authentication(ctk.CTk):
             entry.grid(row=1, column=col, padx=(0, pad_r), pady=(0, 8), sticky="w")
             setattr(self, attr, entry)
 
-        # Row 2: Username / Email / Contact Number
         for col, (label_txt, attr, w) in enumerate([
             ("Username:", "username", 204),
             ("Contact Number:", "con", 204),
@@ -173,7 +171,6 @@ class Authentication(ctk.CTk):
             entry.grid(row=3, column=col, padx=(0, pad_r), pady=(0, 8), sticky="w")
             setattr(self, attr, entry)
 
-        # Row 3: Address (cols 0-1 = 424px) + Role (col 2 = 204px)
         ctk.CTkLabel(
             body, text="Address:", font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
         ).grid(row=4, column=0, columnspan=2, padx=(0, 16), pady=(0, 2), sticky="w")
@@ -198,7 +195,6 @@ class Authentication(ctk.CTk):
         )
         self.role.grid(row=5, column=2, pady=(0, 8), sticky="w")
 
-        # Row 4: Password + Confirm Password split evenly (318px each + 16px gap = 652px)
         pass_row = ctk.CTkFrame(
             master=body,
             corner_radius=0,
@@ -268,7 +264,7 @@ class Authentication(ctk.CTk):
         elif id != 0 and role == 'customer':
             from users.content import MainContent
             self.withdraw()
-            MainContent(self.id)
+            MainContent(self._id)
 
         else:
             self.error_mess.configure(text_color="red")

@@ -169,11 +169,16 @@ class Vehicles:
             self.img_btn.configure(text=filename)
 
     def addVehicle(self):
+        id = self.vehicle_id.get().strip()
         plate = self.plate.get().strip()
         name = self.name.get().strip()
         price = self.price.get().strip()
         desc = self.desc.get("1.0", "end-1c").strip()
         img = self.img_btn.cget("text").strip()
+
+        if id:
+            mbox.showwarning("Error Adding", "Clear the update's entry first.")
+            return
 
         if not plate or not name or not price or not desc:
             mbox.showwarning("Missing Fields", "Please fill out all text fields.")
