@@ -123,31 +123,31 @@ class Navigation:
             if "admin.dashboard" in sys.modules:
                 importlib.reload(sys.modules["admin.dashboard"])
             from .dashboard import Dashboard
-            Dashboard(self.main_content, self.qry)
+            Dashboard(self.main_content)
 
         elif page_name == "vehicles":
             if "admin.vehicles" in sys.modules:
                 importlib.reload(sys.modules["admin.vehicles"])
             from .vehicles import Vehicles
-            self.current_page = Vehicles(self.main_content, self.qry)
+            self.current_page = Vehicles(self.main_content)
 
         if page_name == "customer":
             if "admin.users" in sys.modules:
                 importlib.reload(sys.modules["admin.users"])
             from .users import Users
-            Users(self.main_content, self.qry)
+            Users(self.main_content)
 
         elif page_name == "rental":
             if "admin.rental" in sys.modules:
                 importlib.reload(sys.modules["admin.rental"])
             from .rental import Rental
-            Rental(self.main_content, self.qry)
+            Rental(self.main_content)
 
         elif page_name == "history":
             if "admin.history" in sys.modules:
                 importlib.reload(sys.modules["admin.history"])
             from .history import History
-            History(self.main_content, self.qry)
+            History(self.main_content)
 
         
     def update_title(self, page_name):

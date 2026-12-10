@@ -5,6 +5,7 @@ from PIL import Image
 import os
 from tkinter import filedialog
 from tkinter import messagebox as mbox
+from .query import Query
 
 # App Palletes
 PALETTE = {
@@ -19,9 +20,9 @@ PALETTE = {
 }
 
 class Vehicles:
-    def __init__(self, parent, qry):
+    def __init__(self, parent):
         self.parent = parent
-        self.qry = qry
+        self.qry = Query()
 
         self.v_detail = ctk.CTkFrame(master=self.parent, fg_color="transparent")
         self.v_detail.place(relx=0.0, rely=0.0, relwidth=0.3, relheight=1.0)

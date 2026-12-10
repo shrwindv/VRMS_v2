@@ -1,5 +1,6 @@
 import customtkinter as ctk
 from datetime import datetime
+from .query import Query
 
 # App Palletes
 PALETTE = {
@@ -14,9 +15,9 @@ PALETTE = {
 }
 
 class Dashboard:
-    def __init__(self, parent, qry):
+    def __init__(self, parent):
         self.parent = parent
-        self.qry = qry
+        self.qry = Query()
 
         self.cards = ctk.CTkFrame(master = self.parent, fg_color = "transparent")
         self.cards.place(relx=0.0, rely=0.0, relwidth=1.0, relheight=0.5)

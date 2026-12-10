@@ -1,6 +1,9 @@
 import customtkinter as ctk
 from datetime import date, datetime
 from tkinter import messagebox as mbox
+from .query import Query
+import importlib
+import sys
 
 # App Palletes
 PALETTE = {
@@ -16,9 +19,9 @@ PALETTE = {
 
 
 class Rental:
-    def __init__(self, parent, qry):
+    def __init__(self, parent):
         self.parent = parent
-        self.qry = qry
+        self.qry = Query()
 
         self.rent_space = ctk.CTkFrame(parent, fg_color="transparent")
         self.rent_space.place(relx=0.0, relwidth=1.0, relheight=0.4)
@@ -300,7 +303,8 @@ class Rental:
         self.rent_inputs["Customer"]["clear"]()
         self.rent_inputs["Vehicle"]["clear"]()
         self.rent_inputs["Date to Return"].delete(0, "end")
-        self.returnTab()
+        reloaded = self.reload_rental()
+        return reloaded
 
     def _on_row_hover(self, rent_id, cells, entering):
         if rent_id == self.selected_rent_id:
@@ -324,4 +328,11 @@ class Rental:
         self.qry.return_rental(self.selected_rent_id, date.today().strftime("%Y-%m-%d"))
 
         self.selected_rent_id = None
-        self.returnTab()
+        reloaded = self.reload_rental()
+        return reloaded
+
+    def reload_rental(self):
+        cls = type(self)
+        module = importlib.reload(sys.modules[cls.__module__])
+        new_cls = getattr(module, cls.__name__)
+        return new_cls(self.parent)

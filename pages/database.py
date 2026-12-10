@@ -4,9 +4,10 @@ class Database:
     def __init__(self):
         self.conn = sqlite3.connect("rental_system.db")
         self.cursor = self.conn.cursor()
-
+        #
         # self.cursor.execute("DROP TABLE IF EXISTS users")
-        
+        # self.cursor.execute("DROP TABLE IF EXISTS rental")
+    
         self.cursor.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 user_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -59,22 +60,22 @@ class Database:
 
         
 
-        # Hardcoded Admin
-        self.cursor.execute("""
-            INSERT OR IGNORE INTO users (
-                user_fname, user_lname, username, contact_num, address, password, role
-            ) VALUES (
-                'Sherwin Dave', 'Parado', 'shrwndave', '09317445560', 'Headquarters', 'admin123', 'admin'
-            )
-        """)
+        # # Hardcoded Admin
+        # self.cursor.execute("""
+        #     INSERT OR IGNORE INTO users (
+        #         user_fname, user_lname, username, contact_num, address, password, role
+        #     ) VALUES (
+        #         'Sherwin Dave', 'Parado', 'shrwndave', '09317445560', 'Headquarters', 'admin123', 'admin'
+        #     )
+        # """)
 
-        self.cursor.execute("""
-            INSERT OR IGNORE INTO users (
-                user_fname, user_lname, username, contact_num, address, password, role
-            ) VALUES (
-                'Juan', 'Dela Cruz', 'juann', '0985889', 'Headquarters', '123', 'customer'
-            )
-        """)
+        # self.cursor.execute("""
+        #     INSERT OR IGNORE INTO users (
+        #         user_fname, user_lname, username, contact_num, address, password, role
+        #     ) VALUES (
+        #         'Juan', 'Dela Cruz', 'juann', '0985889', 'Headquarters', '123', 'customer'
+        #     )
+        # """)
 
         # self.cursor.execute("""
         #     INSERT INTO vehicle (
