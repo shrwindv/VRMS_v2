@@ -172,3 +172,23 @@ class Query(Database):
             (returned_at, rent_id),
         )
         self.conn.commit()
+
+    def history(self):
+        self.cursor.execute("""
+            SELECT
+                CONCAT(u.user_lname || ', ' || u.user_fname),
+                CONCAT(v.plate_no || ' - ' || v.vehicle_name),
+                r.status
+            FROM rental r
+            INNER JOIN users u ON u.user_id = r.user_id
+            INNER JOIN vehicle v ON v.vehicle_id = r.vehicle_id
+            ORDER BY
+                CASE r.status
+                        WHEN 'reserved' THEN 1
+                        WHEN 'rented' THEN 2
+                        WHEN 'returned' THEN 3
+                        ELSE 4
+                    END ASC,
+                r.return_at DESC
+        """)
+        return self.cursor.fetchall()

@@ -4,10 +4,10 @@ class Database:
     def __init__(self):
         self.conn = sqlite3.connect("rental_system.db")
         self.cursor = self.conn.cursor()
-        #
+
         # self.cursor.execute("DROP TABLE IF EXISTS users")
         # self.cursor.execute("DROP TABLE IF EXISTS rental")
-    
+
         self.cursor.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 user_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -57,40 +57,12 @@ class Database:
             )
         """)
 
-
-        
-
         # # Hardcoded Admin
         # self.cursor.execute("""
         #     INSERT OR IGNORE INTO users (
         #         user_fname, user_lname, username, contact_num, address, password, role
         #     ) VALUES (
         #         'Sherwin Dave', 'Parado', 'shrwndave', '09317445560', 'Headquarters', 'admin123', 'admin'
-        #     )
-        # """)
-
-        # self.cursor.execute("""
-        #     INSERT OR IGNORE INTO users (
-        #         user_fname, user_lname, username, contact_num, address, password, role
-        #     ) VALUES (
-        #         'Juan', 'Dela Cruz', 'juann', '0985889', 'Headquarters', '123', 'customer'
-        #     )
-        # """)
-
-        # self.cursor.execute("""
-        #     INSERT INTO vehicle (
-        #         plate_no, vehicle_name, vehicle_price, description, file_name
-        #     ) VALUES (
-        #         'V001', 'Toyota', 9000.9, 'world hello', 'car1.png'
-        #     )
-        # """)
-
-        # self.cursor.execute("PRAGMA foreign_keys = ON;")
-        # self.cursor.execute("""
-        #     INSERT INTO rental (
-        #         user_id, vehicle_id, status, rented_at, return_at
-        #     ) VALUES (
-        #         2, 2, 'rented', date('2005-09-04'), date('2006-01-10')
         #     )
         # """)
         self.conn.commit()

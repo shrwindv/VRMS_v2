@@ -1,6 +1,9 @@
 import customtkinter as ctk
 from .query import Query
 from datetime import date, datetime
+import importlib
+import sys
+
 
 # App Palletes
 PALETTE = {
@@ -44,3 +47,22 @@ class History:
         card = ctk.CTkFrame(self.frame, fg_color=PALETTE["card"])
         card.pack(fill="both", expand=True, padx=40, pady=40)
         card.pack_propagate(False)
+
+        table_border = ctk.CTkFrame(card, fg_color="transparent", border_color=PALETTE["border"], border_width=2)
+        table_border.pack(fill="both", padx=30, pady=30)
+        table_border.pack_propagate(False)
+        table_border.grid_columnconfigure(0, weight=0)
+        table_border.grid_columnconfigure((1,2,3), weight=1)
+        
+        history = self.qry.history()
+        header = ["#", "Customer", "Vehicle", "Status"]
+        for col, head in enumerate(header, start=1):
+            pass
+
+
+
+    # def reload_history(self):
+    #     cls = type(self)
+    #     module = importlib.reload(sys.modules[cls.__module__])
+    #     new_cls = getattr(module, cls.__name__)
+    #     return new_cls(self.parent)

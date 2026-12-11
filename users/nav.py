@@ -27,8 +27,6 @@ class Navigation:
         self.title_label = None
         self.user_id = user_id
 
-
-        # Always bind F5; check inside the lambda if a page is active
         self.main_content.winfo_toplevel().bind(
             "<F5>",
             lambda e: self.show_page(self.current_page_name) if self.current_page_name else None
