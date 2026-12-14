@@ -178,6 +178,7 @@ class Query(Database):
             SELECT
                 CONCAT(u.user_lname || ', ' || u.user_fname),
                 CONCAT(v.plate_no || ' - ' || v.vehicle_name),
+                rented_at,
                 r.status
             FROM rental r
             INNER JOIN users u ON u.user_id = r.user_id

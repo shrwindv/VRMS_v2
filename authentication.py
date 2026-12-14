@@ -262,9 +262,9 @@ class Authentication(ctk.CTk):
             MainContent(self._id)
             
         elif id != 0 and role == 'customer':
-            from users.content import MainContent
+            from users.dashboard import Dashboard
             self.withdraw()
-            MainContent(self._id)
+            Dashboard(self._id)
 
         else:
             self.error_mess.configure(text_color="red")

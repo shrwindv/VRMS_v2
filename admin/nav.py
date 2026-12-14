@@ -163,3 +163,8 @@ class Navigation:
         if self.title_label is not None:
             self.title_label.configure(text=new_title)
         return new_title
+
+    def logout(self):
+        from authentication import Authentication
+        auth = Authentication()
+        auth.mainloop()
