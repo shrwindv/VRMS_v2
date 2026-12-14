@@ -1,6 +1,7 @@
 import customtkinter as ctk
 from datetime import datetime
-from query import Query
+from .query import Query
+from tkinter import messagebox as mbox
 
 # App Palletes
 PALETTE = {
@@ -15,7 +16,7 @@ PALETTE = {
 }
 
 class Dashboard:
-    def __init__(self, id):
+    def __init__(self, id, on_logout):
         
         self.window = ctk.CTk()
         self.window.title("Vehicle Rental Management System")
@@ -24,6 +25,7 @@ class Dashboard:
         ctk.set_appearance_mode("light")
 
         self.id = id
+        self._onlogout = on_logout
         self.qry = Query()
 
         fr = ctk.CTkFrame(
@@ -45,7 +47,8 @@ class Dashboard:
             fr,
             text="Logout",
             fg_color=PALETTE["teal_dark"],
-            hover_color=PALETTE["teal_hover"]
+            hover_color=PALETTE["teal_hover"],
+            command=self.logout
         ).pack(side="right")
 
         r = ctk.CTkFrame(
@@ -85,7 +88,19 @@ class Dashboard:
 
         self.window.mainloop()
 
-Dashboard(1)
+    def logout(self):
+        if not mbox.askyesno("Logout", "Are you sure you want to log out?"):
+            return
+
+        self.id = None
+        self.window.after(50, self._finish_logout)
+
+    def _finish_logout(self):
+        self.window.destroy()
+        if callable(self._onlogout):
+            self._onlogout()
+
+# Dashboard(1)
 
 
     

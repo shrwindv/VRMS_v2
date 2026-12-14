@@ -258,13 +258,14 @@ class Authentication(ctk.CTk):
         
         if id != 0 and role == 'admin':
             from admin.content import MainContent
-            self.withdraw()
-            MainContent(self._id)
+            user_id = self._id
+            self.destroy()
+            MainContent(user_id, on_logout=self.open_auth)
             
         elif id != 0 and role == 'customer':
             from users.dashboard import Dashboard
-            self.withdraw()
-            Dashboard(self._id)
+            self.destroy()
+            Dashboard(self._id, on_logout=self.open_auth)
 
         else:
             self.error_mess.configure(text_color="red")
@@ -313,6 +314,10 @@ class Authentication(ctk.CTk):
             self.login()
         else:
             self.register()
+
+    def open_auth(self):
+        auth = Authentication()
+        auth.mainloop()
 
 if __name__ == "__main__":
     auth = Authentication()

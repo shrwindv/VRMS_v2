@@ -16,12 +16,13 @@ PALETTE = {
 }
 
 class Navigation:
-    def __init__(self, navbar, sidebar, content, user_id):
+    def __init__(self, navbar, sidebar, content, user_id, on_logout=None):
         self.qry = Query()
         self.buttons = []
         self.navbar_frame = navbar
         self.sidebar = sidebar
         self.main_content = content
+        self.on_logout = on_logout
 
         self.current_page = None
         self.title_label = None
@@ -96,7 +97,7 @@ class Navigation:
             corner_radius=8,
             height=34,
             width=120,
-            # command=self.destroy,
+            command=self.logout,
         ).pack(side="bottom", pady=28)
 
 
@@ -149,7 +150,6 @@ class Navigation:
             from .history import History
             History(self.main_content)
 
-        
     def update_title(self, page_name):
         titles = {
             "dashboard": "Vehicle Rental Management System",
@@ -165,6 +165,6 @@ class Navigation:
         return new_title
 
     def logout(self):
-        from authentication import Authentication
-        auth = Authentication()
-        auth.mainloop()
+        self.user_id = None
+        if callable(self.on_logout):
+            self.on_logout()

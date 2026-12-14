@@ -3,14 +3,16 @@ from .nav import *
 from tkinter import messagebox as mbox
 
 class MainContent:
+    def __init__(self, user_id, on_logout=None):
+        self._userID = user_id
+        self._onlogout = on_logout
 
-    def __init__(self, user_id):
         self.window = ctk.CTk()
         self.window.title("Vehicle Rental Management System")
         self.window.minsize(1300, 750)
         self.window.configure(bg=PALETTE["bg_app"])
         ctk.set_appearance_mode("light")
-        
+
         # Top Navigation Bar _________________________________________________________________________________
         self.navbar_frame = ctk.CTkFrame(
             master=self.window,
@@ -48,15 +50,26 @@ class MainContent:
             self.navbar_frame,
             self.sidebar_frame,
             self.main_content,
-            user_id
+            self.getID(),
+            on_logout=self.logout,
         )
         self.navigation.show_page("rental")
 
         self.window.mainloop()
 
+    def logout(self):
+        if not mbox.askyesno("Logout", "Are you sure you want to log out?"):
+            return
+        self._userID = None
+        self.window.after(10, self._finish_logout)
 
+    def _finish_logout(self):
+        self.window.destroy()
+        if callable(self._onlogout):
+            self._onlogout()
 
-
+    def getID(self) -> int:
+        return self._userID
         
 
 
