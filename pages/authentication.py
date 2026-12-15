@@ -14,7 +14,7 @@ class Auth_Page(Database):
             return user[0], user[2]
         else:
             return 0, False
-    def register(self, fname, mname, lname, username, contact, address, password, role):
+    def register(self, fname, mname, lname, username, contact, address, password):
         try:
             self.cursor.execute(
                 """
@@ -29,7 +29,7 @@ class Auth_Page(Database):
                     role
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """,
-                (fname, mname, lname, username, contact, address, password, role),
+                (fname, mname, lname, username, contact, address, password, 'customer'),
             )
             self.conn.commit()
             return True, "Account registered successfully."

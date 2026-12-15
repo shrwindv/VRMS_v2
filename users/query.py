@@ -9,11 +9,12 @@ class Query(Database):
     def __init__(self):
         super().__init__()
 
-
     def get_vehiclesToRent(self):
         self.cursor.execute("""SELECT
                 v.vehicle_id,
-                CONCAT(v.plate_no, ' - ', v.vehicle_name) AS vehicle
+                plate_no,
+                vehicle_name,
+                vehicle_price
             FROM vehicle v
             WHERE NOT EXISTS (
                 SELECT 1
@@ -30,3 +31,22 @@ class Query(Database):
         """, (user_id,))
         user = self.cursor.fetchone()
         return user
+
+    def get_vhByID(self, id):
+        self.cursor.execute("""
+            SELECT
+                description,
+                file_name
+            FROM vehicle WHERE vehicle_id = ?
+        """, (id,))
+        user = self.cursor.fetchone()
+        return user
+    
+    def get_userName(self, id):
+        self.cursor.execute("""
+            SELECT
+                user_lname || ', ' || user_fname
+            FROM users WHERE user_id = ?
+        """, (id,))
+        user = self.cursor.fetchone()
+        return user[0]

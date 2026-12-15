@@ -1,5 +1,7 @@
 from tkinter import *
 from tkinter import ttk
+import importlib
+import sys
 import customtkinter as ctk
 from tkinter import messagebox as mbox
 from pages.authentication import Auth_Page
@@ -134,7 +136,7 @@ class Authentication(ctk.CTk):
             master=header,
             text="Vehicle Rental Management System",
             font=("Segoe UI", 18, "bold"),
-            text_color=PALETTE["text_dark"],
+            text_color="#ffffff",
         ).pack(pady=8)
 
         body = ctk.CTkFrame(
@@ -142,94 +144,50 @@ class Authentication(ctk.CTk):
             corner_radius=0,
             fg_color=PALETTE["bg_app"],
         )
-        body.pack(fill="both", expand=True, padx=24, pady=(10, 8))
+        body.pack(fill="both", expand=True, padx=48, pady=(14, 10))
 
-        for col, (label_txt, attr, w) in enumerate([
-            ("Last Name:", "lname", 204),
-            ("First Name:", "fname", 204),
-            ("Middle Name:", "mname", 204),
-        ]):
-            pad_r = 16 if col < 2 else 0
+        def make_pair(left_label, left_attr, right_label, right_attr, is_pass=False):
+            row = ctk.CTkFrame(body, fg_color="transparent")
+            row.pack(fill="x", pady=(0, 10))
+
+            left_col = ctk.CTkFrame(row, fg_color="transparent")
+            left_col.pack(side="left", fill="x", expand=True, padx=(0, 10))
             ctk.CTkLabel(
-                body, text=label_txt, font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
-            ).grid(row=0, column=col, padx=(0, pad_r), pady=(0, 2), sticky="w")
+                left_col, text=left_label, font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
+            ).pack(anchor="w", pady=(0, 3))
+            left_entry = ctk.CTkEntry(
+                left_col, height=28, corner_radius=6, show="*" if is_pass else ""
+            )
+            left_entry.pack(fill="x")
+            setattr(self, left_attr, left_entry)
 
-            entry = ctk.CTkEntry(body, width=w, height=26, corner_radius=6)
-            entry.grid(row=1, column=col, padx=(0, pad_r), pady=(0, 8), sticky="w")
-            setattr(self, attr, entry)
-
-        for col, (label_txt, attr, w) in enumerate([
-            ("Username:", "username", 204),
-            ("Contact Number:", "con", 204),
-        ]):
-            pad_r = 16 if col < 2 else 0
+            right_col = ctk.CTkFrame(row, fg_color="transparent")
+            right_col.pack(side="left", fill="x", expand=True, padx=(10, 0))
             ctk.CTkLabel(
-                body, text=label_txt, font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
-            ).grid(row=2, column=col, padx=(0, pad_r), pady=(0, 2), sticky="w")
+                right_col, text=right_label, font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
+            ).pack(anchor="w", pady=(0, 3))
+            right_entry = ctk.CTkEntry(
+                right_col, height=28, corner_radius=6, show="*" if is_pass else ""
+            )
+            right_entry.pack(fill="x")
+            setattr(self, right_attr, right_entry)
 
-            entry = ctk.CTkEntry(body, width=w, height=26, corner_radius=6)
-            entry.grid(row=3, column=col, padx=(0, pad_r), pady=(0, 8), sticky="w")
-            setattr(self, attr, entry)
+        make_pair("Last Name:", "lname", "First Name:", "fname")
+        make_pair("Username:", "username", "Contact Number:", "con")
+        make_pair("Password:", "epass", "Confirm Password:", "cpass", is_pass=True)
 
-        ctk.CTkLabel(
-            body, text="Address:", font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
-        ).grid(row=4, column=0, columnspan=2, padx=(0, 16), pady=(0, 2), sticky="w")
-
-        self.add = ctk.CTkEntry(body, width=424, height=26, corner_radius=6)
-        self.add.grid(row=5, column=0, columnspan=2, padx=(0, 16), pady=(0, 8), sticky="w")
-
-        ctk.CTkLabel(
-            body, text="Role:", font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
-        ).grid(row=4, column=2, pady=(0, 2), sticky="w")
-
-        self.role = ctk.CTkOptionMenu(
-            body,
-            values=["Admin", "Customer"],
-            width=204,
-            height=26,
-            corner_radius=6,
-            fg_color=PALETTE["teal_dark"],
-            button_color=PALETTE["teal_hover"],
-            button_hover_color=PALETTE["teal_hover"],
-            anchor="center",
-        )
-        self.role.grid(row=5, column=2, pady=(0, 8), sticky="w")
-
-        pass_row = ctk.CTkFrame(
-            master=body,
-            corner_radius=0,
-            fg_color=PALETTE["bg_app"],
-        )
-        pass_row.grid(row=6, column=0, columnspan=3, pady=(0, 10), sticky="ew")
-        pass_row.grid_columnconfigure((0, 1), weight=1, uniform="pass_cols")
-
-        ctk.CTkLabel(
-            pass_row, text="Password:", font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
-        ).grid(row=0, column=0, padx=(0, 8), pady=(0, 2), sticky="w")
-
-        self.epass = ctk.CTkEntry(pass_row, width=318, height=26, corner_radius=6, show="*")
-        self.epass.grid(row=1, column=0, padx=(0, 8), sticky="ew")
-
-        ctk.CTkLabel(
-            pass_row, text="Confirm Password:", font=("Segoe UI", 11, "bold"), text_color=PALETTE["text_dark"]
-        ).grid(row=0, column=1, padx=(8, 0), pady=(0, 2), sticky="w")
-
-        self.cpass = ctk.CTkEntry(pass_row, width=318, height=26, corner_radius=6, show="*")
-        self.cpass.grid(row=1, column=1, padx=(8, 0), sticky="ew")
-
-        # Actions
         ctk.CTkButton(
             body,
             text="Register",
             fg_color=PALETTE["teal_dark"],
             hover_color=PALETTE["teal_hover"],
             font=("Segoe UI", 12, "bold"),
-            text_color=PALETTE["text_dark"],
+            text_color="#ffffff",
             corner_radius=6,
-            height=30,
-            width=150,
+            height=32,
+            width=160,
             command=self.register_account,
-        ).grid(row=8, column=0, columnspan=3, pady=(2, 2))
+        ).pack(pady=(8, 4))
 
         ctk.CTkButton(
             body,
@@ -240,10 +198,9 @@ class Authentication(ctk.CTk):
             text_color=PALETTE["text_dark"],
             corner_radius=0,
             height=22,
-            width=200,
+            width=220,
             command=lambda: self.switch_page("login"),
-        ).grid(row=9, column=0, columnspan=3, pady=(0, 0))
-
+        ).pack()
     def sign_in(self):
         username_val = self.user_entry.get().strip()
         password_val = self.pass_entry.get().strip()
@@ -263,6 +220,8 @@ class Authentication(ctk.CTk):
             MainContent(user_id, on_logout=self.open_auth)
             
         elif id != 0 and role == 'customer':
+            if "users.dashboard" in sys.modules:
+                importlib.reload(sys.modules["users.dashboard"])
             from users.dashboard import Dashboard
             self.destroy()
             Dashboard(self._id, on_logout=self.open_auth)
@@ -276,14 +235,11 @@ class Authentication(ctk.CTk):
     def register_account(self):
         lname = self.lname.get().strip()
         fname = self.fname.get().strip()
-        mname = self.mname.get().strip()
         username = self.username.get().strip()
         contact = self.con.get().strip()
-        address = self.add.get().strip()
-        role = self.role.get().strip()
+        role = "customer"
         password = self.epass.get().strip()
         confirm_password = self.cpass.get().strip()
-
 
         if not all([fname, lname, username, password, confirm_password]):
             mbox.showerror("Error", "Please fill in all required fields.")
@@ -296,14 +252,13 @@ class Authentication(ctk.CTk):
             return
 
         ok, msg = self.auth.register(
-            fname, mname, lname, username, contact, address, password, role.lower()
+            fname, "", lname, username, contact, "", password, role
         )
         if ok:
             mbox.showinfo("Success", msg)
             self.switch_page("login")
         else:
             mbox.showerror("Registration Failed", msg)
-
 
     def switch_page(self, page_name):
         # Clear previous page widgets
